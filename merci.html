@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commande confirmée – Atelier Lumen (site de test)</title>
+  <link rel="icon" href="data:,">
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WVW5KHDX');</script>
+  <!-- Fin Google Tag Manager -->
+
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #222; }
+    .banner { background: #fff4d6; border: 1px solid #e6c766; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+    .recap { background: #f4f6f8; border-radius: 8px; padding: 16px 20px; margin-top: 16px; }
+    a { color: #1f5eff; }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WVW5KHDX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- Fin Google Tag Manager (noscript) -->
+
+  <p class="banner">Site de test fictif, créé pour un labo de tracking. Aucune commande réelle.</p>
+
+  <h1>Merci pour votre commande !</h1>
+
+  <div class="recap">
+    <p>Numéro de commande : <strong id="order-id"></strong></p>
+    <p>1 × Lampe de bureau Orion : 49,90 €</p>
+    <p>Livraison : 5,00 €</p>
+    <p><strong>Total : 54,90 €</strong></p>
+  </div>
+
+  <p><a href="./">Retour à la boutique</a></p>
+
+  <script>
+    // Numéro de commande unique (fictif)
+    var transactionId = 'T-' + Date.now();
+    document.getElementById('order-id').textContent = transactionId;
+
+    window.dataLayer = window.dataLayer || [];
+
+    // purchase : sur la page de confirmation
+    dataLayer.push({ecommerce: null});  // Clear the previous ecommerce object.
+    dataLayer.push({
+      event: "purchase",
+      ecommerce: {
+        transaction_id: transactionId,
+        // Sum of (price * quantity) for all items.
+        value: 49.90,
+        tax: 8.32,
+        shipping: 5.00,
+        currency: "EUR",
+        items: [
+          {
+            item_id: "SKU-ORION-01",
+            item_name: "Lampe de bureau Orion",
+            affiliation: "Atelier Lumen",
+            discount: 0,
+            index: 0,
+            item_brand: "Atelier Lumen",
+            item_category: "Luminaires",
+            price: 49.90,
+            quantity: 1
+          },
+        ]
+      }
+    });
+
+  </script>
+</body>
+</html>

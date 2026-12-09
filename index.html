@@ -20,7 +20,9 @@
     .product { display: flex; gap: 24px; margin-top: 24px; align-items: flex-start; }
     .visual { width: 220px; height: 220px; background: #eceff3; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 64px; }
     .price { font-size: 24px; font-weight: bold; margin: 8px 0 16px; }
-    button { background: #1f5eff; color: #fff; border: 0; padding: 12px 20px; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    button, .checkout { background: #1f5eff; color: #fff; border: 0; padding: 12px 20px; border-radius: 6px; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .checkout { background: #1a8a4a; margin-top: 12px; }
+    #cart-message { margin-top: 16px; display: none; }
   </style>
 </head>
 <body>
@@ -40,7 +42,50 @@
       <p>Référence : SKU-ORION-01</p>
       <p class="price">49,90 €</p>
       <button id="add-to-cart">Ajouter au panier</button>
+      <div id="cart-message">
+        <p>✅ Ajouté au panier.</p>
+        <a class="checkout" href="merci.html">Finaliser la commande</a>
+      </div>
     </div>
   </div>
+
+  <script>
+    // Le produit, décrit une seule fois au format GA4 e-commerce
+    var produit = {
+      item_id: 'SKU-ORION-01',
+      item_name: 'Lampe de bureau Orion',
+      item_brand: 'Atelier Lumen',
+      item_category: 'Luminaires',
+      price: 49.90,
+      quantity: 1
+    };
+
+    window.dataLayer = window.dataLayer || [];
+
+    // 1) view_item : au chargement de la page produit
+    dataLayer.push({ ecommerce: null }); // vide l'objet ecommerce précédent
+    dataLayer.push({
+      event: 'view_item',
+      ecommerce: {
+        currency: 'EUR',
+        value: 49.90,
+        items: [produit]
+      }
+    });
+
+    // 2) add_to_cart : au clic sur le bouton
+    document.getElementById('add-to-cart').addEventListener('click', function () {
+      dataLayer.push({ ecommerce: null });
+      dataLayer.push({
+        event: 'add_to_cart',
+        ecommerce: {
+          currency: 'EUR',
+          value: 49.90,
+          items: [produit]
+        }
+      });
+      document.getElementById('cart-message').style.display = 'block';
+    });
+  </script>
 </body>
 </html>
